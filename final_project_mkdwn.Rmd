@@ -1,23 +1,246 @@
 ---
 title: "Final Project"
-author: "Evan Kaiser"
+author: "Taylor Rabe, Madeline Yunker, Patrick Graham, Evan Kaiser"
 date: "2026-11-16"
-output: word_document
+output:
+  html_document:
+    df_print: paged
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+
+
+# here's a link for the tidy data
+
+# https://raw.githubusercontent.com/jadeynryan/orcas/refs/heads/master/data-raw/cwr_tidy.csv
+
+# potential figures - tracking a pod
+                    #Sightings per vessel - Patrick
+                    #heat map of orca territories by season - Taylor
+                    
+# assignments - interactive figure - Madeline
+              # 2 other figures - Evan, Patrick, Taylor
+              # text block and flexdashboard layout - Evan, Patrick
+```              
+
+```{r data}
+library(tidyverse)
+library(leaflet)
+library(lubridate)
+library(dplyr)
+library(ggplot2)
+library(plotly)
+library(DT)
+library(flexdashboard)
+library(stringr)
+library(readr)
+
+orcas <- read_csv("https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2024/2024-10-15/orcas.csv")
+
 ```
 
-here's a link for the tidy data
 
-https://raw.githubusercontent.com/jadeynryan/orcas/refs/heads/master/data-raw/cwr_tidy.csv
+```{r clean_data}
 
-potential figures - tracking a pod
-                    Sightings per vessel - Patrick
-                    heat map of orca territories by season - Taylor
-                    
-assignments - interactive figure - Madeline
-              2 other figures - Evan, Patrick, Taylor
-              text block and flexdashboard layout - Evan, Patrick
-              
+# Requirement	What it means
+#flexdashboard	An R Markdown file that knits to HTML laid out in boxes (“panes”) instead of a long document
+#Text block	A pane explaining the data, its source, what people can explore, and how to navigate. 
+#It’s usually a sidebar on the left.
+#3+ output panes	At least three figures or tables, not counting the text block
+#1+ interactive	At least one pane people can hover over, zoom, click or search, built with an “htmlwidget” package
+
+
+#clean data for J, K, L, northern, and biggs
+# lowercase everything, and drop "killer whale(s)" so the "K" in Killer doesn't count as K pod
+orcas_clean <- orcas %>%
+  mutate(pods_clean = str_to_lower(pods_or_ecotype) %>%
+           str_remove_all("killer whales?"),
+         biggs = str_detect(pods_clean, "bigg|transient|t ransient|ca/u|ca's|\\bt\\d"),
+         northern = str_detect(pods_clean, "northern"),
+         J = !biggs & str_detect(pods_clean, "\\bj"),
+         K = !biggs & str_detect(pods_clean, "\\bk"),
+         L  = !biggs & str_detect(pods_clean, "\\bl")) %>%
+  mutate(`Bigg's (transients)` = biggs,
+         `Northern Residents` = northern) %>%
+  select(-biggs, -northern) %>%
+  pivot_longer(c(J, K, L, `Bigg's (transients)`, `Northern Residents`),
+               names_to = "pod", values_to = "present") %>%
+  filter(present)
+```
+
+``` {r taylor_code}
+# plot1 with new mutated data
+
+plot1 <- orcas_clean %>% 
+  count(year, pod) %>%
+  ggplot(aes(x = year, y = n, fill = pod)) +
+  geom_col() +
+  labs(x = "Year", y = "Number Of Encounters", fill = "Pod", 
+       title = "Encounters Per Year Per Pod") + 
+  theme_minimal()
+
+plot1
+
+
+
+orcas_dates <- orcas %>%
+  
+  # make sure it's a date  
+  mutate(date  = ymd(date),                              
+    year  = year(date),
+    month = month(date, label = TRUE, abbr = TRUE)) %>%
+  
+  # drop rows with no date
+  filter(!is.na(date))                            
+
+# count encounters for each year and month
+orca_counts <- orcas_dates %>%
+  count(year, month) %>%
+  
+  # fill months with no encounters as 0  
+  complete(year, month, fill = list(n = 0)) 
+
+# make heatmap
+ggplot(orca_counts, aes(x = month, y = factor(year), fill = n)) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = n), size = 3) +
+  scale_fill_gradient(low = "purple", high = "orange", name = "Encounters") +
+  labs(
+    title = "All Orca Encounters by Month",
+    subtitle = "Center for Whale Research, 2017–2024",
+    x = "Month",
+    y = "Year") +
+  theme_minimal()
+
+
+```
+
+```{r madeline_code}
+
+orca_link <- paste0("https://raw.githubusercontent.com/jadeynryan/orcas/refs/heads/master/data-raw/cwr_tidy.csv")
+orca_tidy <- read.csv(orca_link)
+
+#removing the encounter that have NA for the end time or the beginning time
+orca_tidy <- orca_tidy |>
+  filter(!is.na(end_time)) |> 
+  filter(!is.na(begin_time)) |> 
+  filter(!is.na(date)) |> 
+  mutate(end_date_time = paste(date, end_time)) |> 
+  mutate(begin_date_time = paste(date, begin_time)) |> 
+  mutate(end_date_time = ymd_hm(end_date_time)) |> 
+  mutate(begin_date_time = ymd_hm(begin_date_time))
+
+#map?
+orca_sightings <- orca_tidy |> 
+  select(date, pods_or_ecotype, location, begin_longitude, begin_latitude,
+         end_longitude, end_latitude, encounter_summary) |> 
+  filter(!is.na(begin_longitude)) |>
+  filter(!is.na(begin_latitude))
+
+leaflet(data = orca_sightings) |> 
+  addTiles() |> 
+  addCircleMarkers(~ begin_longitude, ~ begin_latitude,
+                   popup = ~ paste("Date:", date, 
+                                   "<br>",
+                                   "Pod:", pods_or_ecotype, 
+                                   "<br>",
+                                   "Encounter Summary:", encounter_summary), 
+                   color = ~ pods_or_ecotype,
+                   clusterOptions = markerClusterOptions())
+         
+
+```
+
+```{r patrick_code}
+orcas <- read_csv("data/orcas.csv")
+
+orcas_clean2 <- orcas %>%
+  mutate(duration_seconds = parse_number(duration),
+    duration_hours = duration_seconds / 3600,
+    vessel = str_trim(vessel)) %>%
+  filter(!is.na(vessel),
+    !is.na(duration_hours),
+    duration_hours > 0)
+
+orcas_clean2 <- orcas_clean2 %>%
+  mutate(Mike1 = as.integer(str_detect(vessel,
+                                  regex("Mike\\s*1", ignore_case = TRUE))),
+    Orcinus = as.integer(str_detect(vessel,
+                                    regex("Orcinus", ignore_case = TRUE))),
+    Chimo = as.integer(str_detect(vessel,
+                                  regex("Chimo", ignore_case = TRUE))),
+    Morning_Star = as.integer(str_detect(vessel,
+                                         regex("Morning\\s*Star", ignore_case = TRUE))),
+    Shachi = as.integer(str_detect(vessel,
+                                   regex("Shachi", ignore_case = TRUE))),
+    KCB_III = as.integer(str_detect(vessel,
+                                    regex("KCB\\s*III", ignore_case = TRUE))),
+    Orca = as.integer(str_detect(vessel,
+                                 regex("\\bOrca\\b", ignore_case = TRUE))))
+
+
+vessel_long <- orcas_clean2 %>%
+  pivot_longer(cols = c(Mike1, Orcinus, Chimo, Morning_Star,
+             Shachi, KCB_III, Orca),
+    names_to = "vessel_name",
+    values_to = "present") %>%
+  filter(present == 1)
+
+vessel_long %>%
+  group_by(vessel) %>%
+  summarize(encounters = n(),
+    total_hours = sum(duration_hours),
+    encounter_rate = encounters / total_hours,
+    .groups = "drop")
+
+vessel_rates <- vessel_long %>%
+  filter(!is.na(duration_hours),
+         duration_hours > 0) %>%
+  group_by(vessel_name) %>%
+  summarize(
+    observations = n(),
+    total_hours = sum(duration_hours),
+    observation_rate = observations / total_hours,
+    .groups = "drop")
+
+
+# encounter rates by vessel
+
+# figure
+
+vessel_year_rates <- orcas_clean2 %>%
+  pivot_longer(
+    cols = c(Mike1, Orcinus, Chimo, Morning_Star,
+             Shachi, KCB_III, Orca),
+    names_to = "vessel_name",
+    values_to = "present"
+  ) %>%
+  filter(present == 1,
+         !is.na(duration_hours),
+         duration_hours > 0) %>%
+  group_by(year, vessel_name) %>%
+  summarize(
+    observations = n(),
+    total_hours = sum(duration_hours),
+    observation_rate = observations / total_hours,
+    .groups = "drop"
+  )
+
+
+fig_2_yearly_observations <- ggplot(vessel_year_rates,
+       aes(x = factor(year), y = observation_rate, fill = vessel_name)) +
+  geom_col(position = "dodge", color = "black") +
+  labs(title = "Orca Observation Rates by Vessel and Year", x = "Year",
+    y = "Observations per Recorded Encounter-Hour", fill = "Vessel") +
+  theme_minimal()
+
+
+
+## THIS IS THE WINNER
+fig_2_yearly_observations
+
+
+
+```
+
