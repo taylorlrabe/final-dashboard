@@ -98,6 +98,43 @@ fig_2_yearly_observations <- ggplot(vessel_year_rates,
     y = "Observations per Recorded Encounter-Hour", fill = "Vessel") +
   theme_minimal()
 
+
+library(tidyverse)
+
+# Keep vessels with enough data, and drop the stray "S" year
+min_obs <- 5
+
+plot_data <- vessel_year_rates %>%
+  filter(year != "S") %>%
+  mutate(year = factor(year)) %>%
+  filter(observations >= min_obs) %>%
+  mutate(vessel_name = str_replace(vessel_name, "_", " "),
+         vessel_name = fct_reorder(vessel_name, observations, .fun = sum, .desc = TRUE))
+
+fig_2_yearly_observations <- ggplot(plot_data,
+                                    aes(x = year, y = observation_rate, fill = vessel_name)) +
+  geom_col(position = position_dodge2(preserve = "single"),
+           width = 0.8) +
+  geom_text(aes(label = observations),
+            position = position_dodge2(width = 0.8, preserve = "single"),
+            vjust = -0.4, size = 3, color = "grey30") +
+  scale_fill_brewer(palette = "Set2") +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
+  labs(title = "Orca Observation Rates by Vessel and Year",
+       subtitle = paste0("Numbers above bars = number of encounters; ",
+                         "vessel-years with fewer than ", min_obs, " encounters omitted"),
+       x = NULL,
+       y = "Encounters per recorded encounter-hour",
+       fill = "Vessel") +
+  theme_minimal(base_size = 13) +
+  theme(panel.grid.major.x = element_blank(),
+        panel.grid.minor = element_blank(),
+        legend.position = "top",
+        plot.title = element_text(face = "bold"),
+        plot.subtitle = element_text(color = "grey40"))
+
+fig_2_yearly_observations
+
 fig_1_encounter_rate
 
 
