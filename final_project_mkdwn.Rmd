@@ -41,7 +41,7 @@ orcas <- read_csv("https://raw.githubusercontent.com/rfordatascience/tidytuesday
 ```
 
 
-```{r taylor_code}
+```{r clean_data}
 
 # Requirement	What it means
 #flexdashboard	An R Markdown file that knits to HTML laid out in boxes (“panes”) instead of a long document
@@ -67,7 +67,9 @@ orcas_clean <- orcas %>%
   pivot_longer(c(J, K, L, `Bigg's (transients)`, `Northern Residents`),
                names_to = "pod", values_to = "present") %>%
   filter(present)
+```
 
+``` {r taylor_code}
 # plot1 with new mutated data
 
 plot1 <- orcas_clean %>% 
