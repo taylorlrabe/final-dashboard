@@ -208,17 +208,6 @@ vessel_rates <- vessel_long %>%
 # encounter rates by vessel
 
 # figure
-fig_1_encounter_rate<-ggplot(vessel_rates,
-       aes(x = reorder(vessel_name, observation_rate),
-           y = observation_rate)) +
-  geom_col(fill = "steelblue") +
-  coord_flip() +
-  labs(title = "Orca Encounter Rates by Vessel",
-    x = "Research Vessel",
-    y = "Encounters per Recorded Hour") +
-  theme_minimal()
-
-
 
 vessel_year_rates <- orcas_clean2 %>%
   pivot_longer(
@@ -246,7 +235,6 @@ fig_2_yearly_observations <- ggplot(vessel_year_rates,
     y = "Observations per Recorded Encounter-Hour", fill = "Vessel") +
   theme_minimal()
 
-fig_1_encounter_rate
 
 
 ## THIS IS THE WINNER
