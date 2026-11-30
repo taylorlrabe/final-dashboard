@@ -21,21 +21,118 @@ orca_tidy <- orca_tidy |>
   mutate(end_date_time = ymd_hm(end_date_time)) |> 
   mutate(begin_date_time = ymd_hm(begin_date_time))
 
+
 #map?
 orca_sightings <- orca_tidy |> 
-  select(date, pods_or_ecotype, location, begin_longitude, begin_latitude,
+  select(year, date, pods_or_ecotype, location, begin_longitude, begin_latitude,
          end_longitude, end_latitude, encounter_summary) |> 
   filter(!is.na(begin_longitude)) |>
   filter(!is.na(begin_latitude))
 
+orca_2017 <- filter(orca_sightings, year == 2017)
+orca_2018 <- filter(orca_sightings, year == 2018)
+orca_2019 <- filter(orca_sightings, year == 2019)
+orca_2020 <- filter(orca_sightings, year == 2020)
+orca_2021 <- filter(orca_sightings, year == 2021)
+orca_2022 <- filter(orca_sightings, year == 2022)
+orca_2023 <- filter(orca_sightings, year == 2023)
+orca_2024 <- filter(orca_sightings, year == 2024)
+
+orca_icon <- file.choose()
+
+orcaIcon <- makeIcon(iconUrl = orca_icon,
+                     iconWidth = 20,
+                     iconHeight = 20)
+
 leaflet(data = orca_sightings) |> 
   addTiles() |> 
-  addCircleMarkers(~ begin_longitude, ~ begin_latitude,
+  addMarkers(data = orca_2017,
+             ~ begin_longitude, ~ begin_latitude,
                    popup = ~ paste("Date:", date, 
                                    "<br>",
                                    "Pod:", pods_or_ecotype, 
                                    "<br>",
                                    "Encounter Summary:", encounter_summary), 
-                   color = ~ pods_or_ecotype,
-                   clusterOptions = markerClusterOptions())
-         
+                   icon = orcaIcon,
+                   clusterOptions = markerClusterOptions(),
+             group = "2017") |>
+  addMarkers(data = orca_2018,
+             ~ begin_longitude, ~ begin_latitude,
+             popup = ~ paste("Date:", date, 
+                             "<br>",
+                             "Pod:", pods_or_ecotype, 
+                             "<br>",
+                             "Encounter Summary:", encounter_summary), 
+             icon = orcaIcon,
+             clusterOptions = markerClusterOptions(),
+             group = "2018") |>
+  addMarkers(data = orca_2019,
+             ~ begin_longitude, ~ begin_latitude,
+             popup = ~ paste("Date:", date, 
+                             "<br>",
+                             "Pod:", pods_or_ecotype, 
+                             "<br>",
+                             "Encounter Summary:", encounter_summary), 
+             icon = orcaIcon,
+             clusterOptions = markerClusterOptions(),
+             group = "2019") |>
+  addMarkers(data = orca_2020,
+             ~ begin_longitude, ~ begin_latitude,
+             popup = ~ paste("Date:", date, 
+                             "<br>",
+                             "Pod:", pods_or_ecotype, 
+                             "<br>",
+                             "Encounter Summary:", encounter_summary), 
+             icon = orcaIcon,
+             clusterOptions = markerClusterOptions(),
+             group = "2020") |>
+  addMarkers(data = orca_2021,
+             ~ begin_longitude, ~ begin_latitude,
+             popup = ~ paste("Date:", date, 
+                             "<br>",
+                             "Pod:", pods_or_ecotype, 
+                             "<br>",
+                             "Encounter Summary:", encounter_summary), 
+             icon = orcaIcon,
+             clusterOptions = markerClusterOptions(),
+             group = "2021") |>
+  addMarkers(data = orca_2022,
+             ~ begin_longitude, ~ begin_latitude,
+             popup = ~ paste("Date:", date, 
+                             "<br>",
+                             "Pod:", pods_or_ecotype, 
+                             "<br>",
+                             "Encounter Summary:", encounter_summary), 
+             icon = orcaIcon,
+             clusterOptions = markerClusterOptions(),
+             group = "2022") |>
+  addMarkers(data = orca_2023,
+             ~ begin_longitude, ~ begin_latitude,
+             popup = ~ paste("Date:", date, 
+                             "<br>",
+                             "Pod:", pods_or_ecotype, 
+                             "<br>",
+                             "Encounter Summary:", encounter_summary), 
+             icon = orcaIcon,
+             clusterOptions = markerClusterOptions(),
+             group = "2023") |>
+  addMarkers(data = orca_2024,
+             ~ begin_longitude, ~ begin_latitude,
+             popup = ~ paste("Date:", date, 
+                             "<br>",
+                             "Pod:", pods_or_ecotype, 
+                             "<br>",
+                             "Encounter Summary:", encounter_summary), 
+             icon = orcaIcon,
+             clusterOptions = markerClusterOptions(),
+             group = "2024") |>
+  
+  addControl(
+    html = "<div style='font-size:9px; width:200px; padding:0px;'>
+    <h3> Killer Whale Sightings </h3>
+    <p> Click on the whale markers for more information </p>",
+    position = "topright") |> 
+  addLayersControl(
+    overlayGroups = c("2017", "2018", "2019", "2020", "2021", "2022", "2023",
+                      "2024"),
+    options = layersControlOptions(collapsed = FALSE))
