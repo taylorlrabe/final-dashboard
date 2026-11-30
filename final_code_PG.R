@@ -8,16 +8,12 @@ library(tidyverse)
 library(stringr)
 
 orcas_clean <- orcas %>%
-  mutate(
-    duration_seconds = parse_number(duration),
+  mutate(duration_seconds = parse_number(duration),
     duration_hours = duration_seconds / 3600,
-    vessel = str_trim(vessel)
-  ) %>%
-  filter(
-    !is.na(vessel),
+    vessel = str_trim(vessel)) %>%
+  filter(!is.na(vessel),
     !is.na(duration_hours),
-    duration_hours > 0
-  )
+    duration_hours > 0)
 
 orcas_clean <- orcas_clean %>%
   mutate(Mike1 = as.integer(str_detect(vessel,
@@ -96,17 +92,15 @@ vessel_year_rates <- orcas_clean %>%
 
 
 fig_2_yearly_observations <- ggplot(vessel_year_rates,
-       aes(x = factor(year),
-           y = observation_rate,
-           fill = vessel_name)) +
+       aes(x = factor(year), y = observation_rate, fill = vessel_name)) +
   geom_col(position = "dodge", color = "black") +
-  labs(
-    title = "Orca Observation Rates by Vessel and Year",
-    x = "Year",
-    y = "Observations per Recorded Encounter-Hour",
-    fill = "Vessel") +
+  labs(title = "Orca Observation Rates by Vessel and Year", x = "Year",
+    y = "Observations per Recorded Encounter-Hour", fill = "Vessel") +
   theme_minimal()
 
+fig_1_encounter_rate
 
 
+## THIS IS THE WINNER
+fig_2_yearly_observations
 
