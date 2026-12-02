@@ -131,8 +131,5 @@ fig_2_yearly_observations <- ggplot(plot_data,
 
 fig_2_yearly_observations
 
-## NA ("new reserch vessels", "NA", "sweet revenge") vessels had less than 5 encounters - they were excluded
-
-fig_1_encounter_rate
 
 
