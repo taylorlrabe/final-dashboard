@@ -1,26 +1,15 @@
 library(readr)
 library(tidyverse)
-library(lubridate)
 library(dplyr)
 library(ggplot2)
 library(plotly)
 library(leaflet)
 library(DT)
 library(flexdashboard)
+library(leaflet.extras)
 
 orca_link <- paste0("https://raw.githubusercontent.com/jadeynryan/orcas/refs/heads/master/data-raw/cwr_tidy.csv")
 orca_tidy <- read.csv(orca_link)
-
-#removing the encounter that have NA for the end time or the beginning time
-orca_tidy <- orca_tidy |>
-  filter(!is.na(end_time)) |> 
-  filter(!is.na(begin_time)) |> 
-  filter(!is.na(date)) |> 
-  mutate(end_date_time = paste(date, end_time)) |> 
-  mutate(begin_date_time = paste(date, begin_time)) |> 
-  mutate(end_date_time = ymd_hm(end_date_time)) |> 
-  mutate(begin_date_time = ymd_hm(begin_date_time))
-
 
 #map?
 orca_sightings <- orca_tidy |> 
@@ -38,6 +27,8 @@ orca_2022 <- filter(orca_sightings, year == 2022)
 orca_2023 <- filter(orca_sightings, year == 2023)
 orca_2024 <- filter(orca_sightings, year == 2024)
 
+#the orca icon is within the Github folder which is labeled orca.png.
+#download and choose this file when making the orca icon
 orca_icon <- file.choose()
 
 orcaIcon <- makeIcon(iconUrl = orca_icon,
@@ -52,7 +43,12 @@ leaflet(data = orca_sightings) |>
                                    "<br>",
                                    "Pod:", pods_or_ecotype, 
                                    "<br>",
-                                   "Encounter Summary:", encounter_summary), 
+                                   "Encounter Summary:", encounter_summary),
+             popupOptions = popupOptions(
+                                     maxWidth = 350,
+                                     maxHeight = 300,
+                                     autoPan = TRUE,
+                                     closeButton = TRUE),
                    icon = orcaIcon,
                    clusterOptions = markerClusterOptions(),
              group = "2017") |>
@@ -63,6 +59,11 @@ leaflet(data = orca_sightings) |>
                              "Pod:", pods_or_ecotype, 
                              "<br>",
                              "Encounter Summary:", encounter_summary), 
+             popupOptions = popupOptions(
+               maxWidth = 350,
+               maxHeight = 300,
+               autoPan = TRUE,
+               closeButton = TRUE),
              icon = orcaIcon,
              clusterOptions = markerClusterOptions(),
              group = "2018") |>
@@ -73,6 +74,11 @@ leaflet(data = orca_sightings) |>
                              "Pod:", pods_or_ecotype, 
                              "<br>",
                              "Encounter Summary:", encounter_summary), 
+             popupOptions = popupOptions(
+               maxWidth = 350,
+               maxHeight = 300,
+               autoPan = TRUE,
+               closeButton = TRUE),
              icon = orcaIcon,
              clusterOptions = markerClusterOptions(),
              group = "2019") |>
@@ -83,6 +89,11 @@ leaflet(data = orca_sightings) |>
                              "Pod:", pods_or_ecotype, 
                              "<br>",
                              "Encounter Summary:", encounter_summary), 
+             popupOptions = popupOptions(
+               maxWidth = 350,
+               maxHeight = 300,
+               autoPan = TRUE,
+               closeButton = TRUE),
              icon = orcaIcon,
              clusterOptions = markerClusterOptions(),
              group = "2020") |>
@@ -93,6 +104,11 @@ leaflet(data = orca_sightings) |>
                              "Pod:", pods_or_ecotype, 
                              "<br>",
                              "Encounter Summary:", encounter_summary), 
+             popupOptions = popupOptions(
+               maxWidth = 350,
+               maxHeight = 300,
+               autoPan = TRUE,
+               closeButton = TRUE),
              icon = orcaIcon,
              clusterOptions = markerClusterOptions(),
              group = "2021") |>
@@ -103,6 +119,11 @@ leaflet(data = orca_sightings) |>
                              "Pod:", pods_or_ecotype, 
                              "<br>",
                              "Encounter Summary:", encounter_summary), 
+             popupOptions = popupOptions(
+               maxWidth = 350,
+               maxHeight = 300,
+               autoPan = TRUE,
+               closeButton = TRUE),
              icon = orcaIcon,
              clusterOptions = markerClusterOptions(),
              group = "2022") |>
@@ -113,6 +134,11 @@ leaflet(data = orca_sightings) |>
                              "Pod:", pods_or_ecotype, 
                              "<br>",
                              "Encounter Summary:", encounter_summary), 
+             popupOptions = popupOptions(
+               maxWidth = 350,
+               maxHeight = 300,
+               autoPan = TRUE,
+               closeButton = TRUE),
              icon = orcaIcon,
              clusterOptions = markerClusterOptions(),
              group = "2023") |>
@@ -123,7 +149,12 @@ leaflet(data = orca_sightings) |>
                              "Pod:", pods_or_ecotype, 
                              "<br>",
                              "Encounter Summary:", encounter_summary), 
-             icon = orcaIcon,
+             popupOptions = popupOptions(
+               maxWidth = 350,
+               maxHeight = 300,
+               autoPan = TRUE,
+               closeButton = TRUE),
+              icon = orcaIcon,
              clusterOptions = markerClusterOptions(),
              group = "2024") |>
   
@@ -135,4 +166,8 @@ leaflet(data = orca_sightings) |>
   addLayersControl(
     overlayGroups = c("2017", "2018", "2019", "2020", "2021", "2022", "2023",
                       "2024"),
-    options = layersControlOptions(collapsed = FALSE))
+    options = layersControlOptions(collapsed = FALSE)) |> 
+  setMaxBounds(lng1 = -128, lng2 = -119, lat1 = 55, lat2 = 47) |> 
+  fitBounds(lng1 = -128, lng2 = -119, lat1 = 50, lat2 = 47)
+
+
