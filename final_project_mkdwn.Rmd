@@ -199,7 +199,6 @@ vessel_rates <- vessel_long %>%
 
 
 # encounter rates by vessel
-
 # figure
 
 vessel_year_rates <- orcas_clean2 %>%
@@ -228,16 +227,13 @@ plot_data <- vessel_year_rates %>%
 fig_2_yearly_observations <- ggplot(plot_data,
   aes(x = year, y = observation_rate, fill = vessel_name)) +
   geom_col(position = position_dodge2(preserve = "single"), width = 0.8) +
-  geom_text(aes(label = observations), position = position_dodge2(width = 0.8, preserve = "single"),
-            vjust = -0.4, size = 3, color = "grey30") +
+  geom_text(aes(label = observations), position = position_dodge2(width = 0.8, preserve = "single"), vjust = -0.4, size = 3, color = "grey30") +
   scale_fill_brewer(palette = "Set2") +
   scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
   labs(title = "Orca Observation Rates by Vessel and Year",
-       subtitle = paste0("Numbers above bars = number of encounters; ",
-                         "vessel-years with fewer than ", min_obs, " encounters omitted"),
-       x = NULL,
-       y = "Encounters per recorded encounter-hour",
-       fill = "Vessel") +
+  subtitle = paste0("Numbers above bars = number of encounters; ",
+  "vessel-years with fewer than ", min_obs," encounters omitted"), 
+  x = NULL, y = "Encounters per recorded encounter-hour", fill = "Vessel") +
   theme_minimal(base_size = 13) +
   theme(panel.grid.major.x = element_blank(),
         panel.grid.minor = element_blank(),
@@ -245,7 +241,6 @@ fig_2_yearly_observations <- ggplot(plot_data,
         plot.title = element_text(face = "bold"),
         plot.subtitle = element_text(color = "grey40"))
 
-## THIS IS THE WINNER
 fig_2_yearly_observations
 
 
