@@ -83,7 +83,7 @@ orca_counts <- orcas_dates %>%
 ggplot(orca_counts, aes(x = month, y = factor(year), fill = n)) +
   geom_tile(color = "white") +
   geom_text(aes(label = n), size = 3) +
-  scale_fill_gradient(low = "purple", high = "orange", name = "Encounters") +
+  scale_fill_gradient(low = "white", high = "steelblue", name = "Encounters") +
   labs(
     title = "All Orca Encounters by Month",
     subtitle = "Center for Whale Research, 2017–2024",
