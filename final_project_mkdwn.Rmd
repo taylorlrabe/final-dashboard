@@ -3,8 +3,8 @@ title: "Final Project"
 author: "Taylor Rabe, Madeline Yunker, Patrick Graham, Evan Kaiser"
 date: "2026-11-16"
 output:
-  html_document:
-    df_print: paged
+  flexdashboard::flex_dashboard:
+  orientation: rows
 ---
 
 ```{r setup, include=FALSE}
@@ -69,6 +69,9 @@ orcas_clean <- orcas %>%
   filter(present)
 ```
 
+Column {.tabset}
+----------------------------------------
+
 ``` {r taylor_code}
 # plot1 with new mutated data
 
@@ -115,6 +118,9 @@ ggplot(orca_counts, aes(x = month, y = factor(year), fill = n)) +
 
 
 ```
+
+
+--------------------------------
 
 ```{r madeline_code}
 
