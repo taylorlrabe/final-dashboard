@@ -69,9 +69,8 @@ orcas_clean <- orcas %>%
   filter(present)
 ```
 
-Column {.tabset}
-----------------------------------------
-
+----------
+###
 ``` {r taylor_code}
 # plot1 with new mutated data
 
@@ -103,7 +102,11 @@ orca_counts <- orcas_dates %>%
   
   # fill months with no encounters as 0  
   complete(year, month, fill = list(n = 0)) 
+```
 
+###
+
+```{heatmap}
 # make heatmap
 ggplot(orca_counts, aes(x = month, y = factor(year), fill = n)) +
   geom_tile(color = "white") +
@@ -119,9 +122,9 @@ ggplot(orca_counts, aes(x = month, y = factor(year), fill = n)) +
 
 ```
 
+----------
 
---------------------------------
-
+###
 ```{r madeline_code}
 
 orca_link <- paste0("https://raw.githubusercontent.com/jadeynryan/orcas/refs/heads/master/data-raw/cwr_tidy.csv")
@@ -157,7 +160,8 @@ leaflet(data = orca_sightings) |>
          
 
 ```
-
+------------
+###
 ```{r patrick_code, include=FALSE}
 orcas <- read_csv("data/orcas.csv")
 
