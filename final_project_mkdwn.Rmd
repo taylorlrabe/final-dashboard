@@ -199,7 +199,6 @@ vessel_rates <- vessel_long %>%
 
 
 # encounter rates by vessel
-# figure
 
 vessel_year_rates <- orcas_clean2 %>%
   pivot_longer(cols = c(Mike1, Orcinus, Chimo, Morning_Star,
