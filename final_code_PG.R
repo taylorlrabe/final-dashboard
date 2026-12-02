@@ -50,8 +50,7 @@ vessel_rates <- vessel_long %>%
   filter(!is.na(duration_hours),
          duration_hours > 0) %>%
   group_by(vessel_name) %>%
-  summarize(
-    observations = n(),
+  summarize(observations = n(),
     total_hours = sum(duration_hours),
     observation_rate = observations / total_hours,
     .groups = "drop")
@@ -87,8 +86,7 @@ vessel_year_rates <- orcas_clean %>%
     observations = n(),
     total_hours = sum(duration_hours),
     observation_rate = observations / total_hours,
-    .groups = "drop"
-  )
+    .groups = "drop")
 
 
 fig_2_yearly_observations <- ggplot(vessel_year_rates,
