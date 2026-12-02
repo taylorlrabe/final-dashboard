@@ -110,11 +110,9 @@ plot_data <- vessel_year_rates %>%
          vessel_name = fct_reorder(vessel_name, observations, .fun = sum, .desc = TRUE))
 
 fig_2_yearly_observations <- ggplot(plot_data,
-                                    aes(x = year, y = observation_rate, fill = vessel_name)) +
-  geom_col(position = position_dodge2(preserve = "single"),
-           width = 0.8) +
-  geom_text(aes(label = observations),
-            position = position_dodge2(width = 0.8, preserve = "single"),
+  aes(x = year, y = observation_rate, fill = vessel_name)) +
+  geom_col(position = position_dodge2(preserve = "single"), width = 0.8) +
+  geom_text(aes(label = observations), position = position_dodge2(width = 0.8, preserve = "single"),
             vjust = -0.4, size = 3, color = "grey30") +
   scale_fill_brewer(palette = "Set2") +
   scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
