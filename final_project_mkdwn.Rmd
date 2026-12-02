@@ -152,7 +152,7 @@ leaflet(data = orca_sightings) |>
 
 ```
 
-```{r patrick_code}
+```{r patrick_code, include=FALSE}
 orcas <- read_csv("data/orcas.csv")
 
 orcas_clean2 <- orcas %>%
@@ -223,7 +223,9 @@ plot_data <- vessel_year_rates %>%
   filter(observations >= min_obs) %>%
   mutate(vessel_name = str_replace(vessel_name, "_", " "),
          vessel_name = fct_reorder(vessel_name, observations, .fun = sum, .desc = TRUE))
+``` 
 
+```{r patrick_code_2}
 fig_2_yearly_observations <- ggplot(plot_data,
   aes(x = year, y = observation_rate, fill = vessel_name)) +
   geom_col(position = position_dodge2(preserve = "single"), width = 0.8) +
