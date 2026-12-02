@@ -1,23 +1,21 @@
 library(readr)
 library(tidyverse)
 library(dplyr)
-library(ggplot2)
-library(plotly)
 library(leaflet)
-library(DT)
-library(flexdashboard)
 library(leaflet.extras)
 
 orca_link <- paste0("https://raw.githubusercontent.com/jadeynryan/orcas/refs/heads/master/data-raw/cwr_tidy.csv")
 orca_tidy <- read.csv(orca_link)
 
-#map?
+#building the interactive map with leaflet
+#first selecting the columns wanted
 orca_sightings <- orca_tidy |> 
   select(year, date, pods_or_ecotype, location, begin_longitude, begin_latitude,
          end_longitude, end_latitude, encounter_summary) |> 
   filter(!is.na(begin_longitude)) |>
   filter(!is.na(begin_latitude))
 
+#creating different data sets for the different layers
 orca_2017 <- filter(orca_sightings, year == 2017)
 orca_2018 <- filter(orca_sightings, year == 2018)
 orca_2019 <- filter(orca_sightings, year == 2019)
@@ -35,6 +33,7 @@ orcaIcon <- makeIcon(iconUrl = orca_icon,
                      iconWidth = 20,
                      iconHeight = 20)
 
+#builiding the map
 leaflet(data = orca_sightings) |> 
   addTiles() |> 
   addMarkers(data = orca_2017,
@@ -157,7 +156,6 @@ leaflet(data = orca_sightings) |>
               icon = orcaIcon,
              clusterOptions = markerClusterOptions(),
              group = "2024") |>
-  
   addControl(
     html = "<div style='font-size:9px; width:200px; padding:0px;'>
     <h3> Killer Whale Sightings </h3>
@@ -167,7 +165,7 @@ leaflet(data = orca_sightings) |>
     overlayGroups = c("2017", "2018", "2019", "2020", "2021", "2022", "2023",
                       "2024"),
     options = layersControlOptions(collapsed = FALSE)) |> 
-  setMaxBounds(lng1 = -128, lng2 = -119, lat1 = 55, lat2 = 47) |> 
-  fitBounds(lng1 = -128, lng2 = -119, lat1 = 50, lat2 = 47)
+  setMaxBounds(lng1 = -128, lng2 = -121, lat1 = 55, lat2 = 47) |> 
+  fitBounds(lng1 = -128, lng2 = -121, lat1 = 50, lat2 = 47)
 
 
