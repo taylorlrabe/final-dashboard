@@ -374,7 +374,8 @@ subtitle = paste0("Numbers above bars = number of encounters; ",
 x = NULL, y = "Encounters per recorded encounter-hour", fill = "Vessel") +
 theme_minimal(base_size = 13) +
 theme(panel.grid.major.x = element_blank(), panel.grid.minor = element_blank(),
-legend.position = "top", plot.title = element_text(face = "bold"), plot.subtitle = element_text(color = "grey40"))
+legend.position = "top", plot.title = element_text(face = "bold"),
+plot.subtitle = element_text(color = "grey40"))
 
 fig_2_yearly_observations
 
