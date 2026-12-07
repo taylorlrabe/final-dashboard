@@ -71,7 +71,8 @@ orcas_clean <- orcas %>%
 
 ----------
 ###
-``` {r taylor_code}
+
+```{r taylor_code}
 # plot1 with new mutated data
 
 plot1 <- orcas_clean %>% 
@@ -106,7 +107,7 @@ orca_counts <- orcas_dates %>%
 
 ###
 
-```{heatmap}
+```{r heatmap}
 # make heatmap
 ggplot(orca_counts, aes(x = month, y = factor(year), fill = n)) +
   geom_tile(color = "white") +
@@ -125,6 +126,7 @@ ggplot(orca_counts, aes(x = month, y = factor(year), fill = n)) +
 ----------
 
 ###
+
 ```{r madeline_code}
 
 library(readr)
@@ -132,9 +134,6 @@ library(tidyverse)
 library(dplyr)
 library(leaflet)
 library(leaflet.extras)
-
-orca_link <- paste0("https://raw.githubusercontent.com/jadeynryan/orcas/refs/heads/master/data-raw/cwr_tidy.csv")
-orca_tidy <- read.csv(orca_link)
 
 #building the interactive map with leaflet
 #first selecting the columns wanted
@@ -300,6 +299,7 @@ leaflet(data = orca_sightings) |>
 ```
 ------------
 ###
+
 ```{r patrick_code, include=FALSE}
 
 orcas_clean2 <- orcas %>%
