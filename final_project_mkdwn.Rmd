@@ -154,8 +154,8 @@ orca_2022 <- filter(orca_sightings, year == 2022)
 orca_2023 <- filter(orca_sightings, year == 2023)
 orca_2024 <- filter(orca_sightings, year == 2024)
 
-#the orca icon is within the Github folder which is labeled orca.png.
-#download and choose this file when making the orca icon
+#the orca icon is within the Github folder which is labeled orca.png. Download and choose this file when making the orca icon. Naming for this file is up to the user and needs to be saved in the current working directory
+
 orca_icon <- file.choose()
 
 orcaIcon <- makeIcon(iconUrl = orca_icon,
