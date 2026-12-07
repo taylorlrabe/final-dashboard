@@ -58,7 +58,7 @@ in observation rates over time.
    the analysis and associated figures.
 
 
-** Things needed to run the map ** 
+## Things needed to run the map 
 In order to successfully make the interactive map of orca sightings you will
 need to make sure to run the code creating the layers. Nothing in the code will 
 need to be changed if naming is consistent with the chunk. 
