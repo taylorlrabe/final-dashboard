@@ -14,6 +14,7 @@ were performed using R and RStudio.
 - stringr: Identifying and standardizing vessel names
 - readr: Parsing observation durations
 - ggplot2: Creating data visualizations
+- flexdashboard: creating the flexdashboard
 
 ### Data Cleaning and Analysis
 
