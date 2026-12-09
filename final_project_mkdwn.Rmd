@@ -108,9 +108,7 @@ orcaIcon <- makeIcon(iconUrl = orca_icon,
 
 #builiding the map
 leaflet(data = orca_sightings) |> 
-  addProviderTiles(providers$Esri.OceanBasemap) |> 
-  addProviderTiles(providers$Stadia.StamenTerrainLines) |> 
-  addProviderTiles(providers$Stadia.StamenTerrainLabels) |>
+  addProviderTiles(providers$Esri.OceanBasemap) |>
   addMarkers(data = orca_2017,
              ~ begin_longitude, ~ begin_latitude,
                    popup = ~ paste("<b>Date:</b>", date, 
