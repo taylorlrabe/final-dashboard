@@ -4,7 +4,7 @@ author: "Taylor Rabe, Madeline Yunker, Patrick Graham, Evan Kaiser"
 date: "2026-11-16"
 output:
   flexdashboard::flex_dashboard:
-  orientation: rows
+  orientation: columns
 ---
 
 ```{r setup, include=FALSE}
@@ -69,61 +69,8 @@ orcas_clean <- orcas %>%
   filter(present)
 ```
 
-----------
-###
-
-```{r taylor_code}
-# plot1 with new mutated data
-
-plot1 <- orcas_clean %>% 
-  count(year, pod) %>%
-  ggplot(aes(x = year, y = n, fill = pod)) +
-  geom_col() +
-  labs(x = "Year", y = "Number Of Encounters", fill = "Pod", 
-       title = "Encounters Per Year Per Pod") + 
-  theme_minimal()
-
-plot1
-
-
-
-orcas_dates <- orcas %>%
-  
-  # make sure it's a date  
-  mutate(date  = ymd(date),                              
-    year  = year(date),
-    month = month(date, label = TRUE, abbr = TRUE)) %>%
-  
-  # drop rows with no date
-  filter(!is.na(date))                            
-
-# count encounters for each year and month
-orca_counts <- orcas_dates %>%
-  count(year, month) %>%
-  
-  # fill months with no encounters as 0  
-  complete(year, month, fill = list(n = 0)) 
-```
-
-###
-
-```{r heatmap}
-# make heatmap
-ggplot(orca_counts, aes(x = month, y = factor(year), fill = n)) +
-  geom_tile(color = "white") +
-  geom_text(aes(label = n), size = 3) +
-  scale_fill_gradient(low = "purple", high = "orange", name = "Encounters") +
-  labs(
-    title = "All Orca Encounters by Month",
-    subtitle = "Center for Whale Research, 2017–2024",
-    x = "Month",
-    y = "Year") +
-  theme_minimal()
-
-
-```
-
-----------
+Column
+--------------
 
 ###
 
@@ -297,8 +244,66 @@ leaflet(data = orca_sightings) |>
   fitBounds(lng1 = -128, lng2 = -121, lat1 = 50, lat2 = 47)
 
 ```
-------------
-###
+
+
+Column {.tabset}
+--------------
+### Encounters Per Year Per Pod
+
+```{r taylor_code}
+# plot1 with new mutated data
+
+plot1 <- orcas_clean %>% 
+  count(year, pod) %>%
+  ggplot(aes(x = year, y = n, fill = pod)) +
+  geom_col() +
+  labs(x = "Year", y = "Number Of Encounters", fill = "Pod", 
+       title = "Encounters Per Year Per Pod") + 
+  theme_minimal()
+
+plot1
+
+
+
+orcas_dates <- orcas %>%
+  
+  # make sure it's a date  
+  mutate(date  = ymd(date),                              
+    year  = year(date),
+    month = month(date, label = TRUE, abbr = TRUE)) %>%
+  
+  # drop rows with no date
+  filter(!is.na(date))                            
+
+# count encounters for each year and month
+orca_counts <- orcas_dates %>%
+  count(year, month) %>%
+  
+  # fill months with no encounters as 0  
+  complete(year, month, fill = list(n = 0)) 
+```
+
+### Orca Encounters by Month
+
+```{r heatmap}
+# make heatmap
+ggplot(orca_counts, aes(x = month, y = factor(year), fill = n)) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = n), size = 3) +
+  scale_fill_gradient(low = "purple", high = "orange", name = "Encounters") +
+  labs(
+    title = "All Orca Encounters by Month",
+    subtitle = "Center for Whale Research, 2017–2024",
+    x = "Month",
+    y = "Year") +
+  theme_minimal()
+
+
+```
+
+
+
+### Observation Rates by Vessel and Year
 
 ```{r patrick_code, include=FALSE}
 
