@@ -153,9 +153,7 @@ orca_2022 <- filter(orca_sightings, year == 2022)
 orca_2023 <- filter(orca_sightings, year == 2023)
 orca_2024 <- filter(orca_sightings, year == 2024)
 
-#the orca icon is within the Github folder which is labeled orca.png. Download and choose this file when making the orca icon. Naming for this file is up to the user and needs to be saved in the current working directory
-
-orca_icon <- file.choose()
+orca_icon <- "orca.png"
 
 orcaIcon <- makeIcon(iconUrl = orca_icon,
                      iconWidth = 20,
@@ -163,14 +161,16 @@ orcaIcon <- makeIcon(iconUrl = orca_icon,
 
 #builiding the map
 leaflet(data = orca_sightings) |> 
-  addTiles() |> 
+  addProviderTiles(providers$Esri.OceanBasemap) |> 
+  addProviderTiles(providers$Stadia.StamenTerrainLines) |> 
+  addProviderTiles(providers$Stadia.StamenTerrainLabels) |>
   addMarkers(data = orca_2017,
              ~ begin_longitude, ~ begin_latitude,
-                   popup = ~ paste("Date:", date, 
+                   popup = ~ paste("<b>Date:</b>", date, 
                                    "<br>",
-                                   "Pod:", pods_or_ecotype, 
+                                   "<b>Pod:</b>", pods_or_ecotype, 
                                    "<br>",
-                                   "Encounter Summary:", encounter_summary),
+                                   "<b>Encounter Summary:</b>", encounter_summary),
              popupOptions = popupOptions(
                                      maxWidth = 350,
                                      maxHeight = 300,
@@ -181,11 +181,11 @@ leaflet(data = orca_sightings) |>
              group = "2017") |>
   addMarkers(data = orca_2018,
              ~ begin_longitude, ~ begin_latitude,
-             popup = ~ paste("Date:", date, 
-                             "<br>",
-                             "Pod:", pods_or_ecotype, 
-                             "<br>",
-                             "Encounter Summary:", encounter_summary), 
+             popup = ~ paste("<b>Date:</b>", date, 
+                                   "<br>",
+                                   "<b>Pod:</b>", pods_or_ecotype, 
+                                   "<br>",
+                                   "<b>Encounter Summary:</b>", encounter_summary), 
              popupOptions = popupOptions(
                maxWidth = 350,
                maxHeight = 300,
@@ -196,11 +196,11 @@ leaflet(data = orca_sightings) |>
              group = "2018") |>
   addMarkers(data = orca_2019,
              ~ begin_longitude, ~ begin_latitude,
-             popup = ~ paste("Date:", date, 
-                             "<br>",
-                             "Pod:", pods_or_ecotype, 
-                             "<br>",
-                             "Encounter Summary:", encounter_summary), 
+             popup = ~ paste("<b>Date:</b>", date, 
+                                   "<br>",
+                                   "<b>Pod:</b>", pods_or_ecotype, 
+                                   "<br>",
+                                   "<b>Encounter Summary:</b>", encounter_summary), 
              popupOptions = popupOptions(
                maxWidth = 350,
                maxHeight = 300,
@@ -211,11 +211,11 @@ leaflet(data = orca_sightings) |>
              group = "2019") |>
   addMarkers(data = orca_2020,
              ~ begin_longitude, ~ begin_latitude,
-             popup = ~ paste("Date:", date, 
-                             "<br>",
-                             "Pod:", pods_or_ecotype, 
-                             "<br>",
-                             "Encounter Summary:", encounter_summary), 
+             popup = ~ paste("<b>Date:</b>", date, 
+                                   "<br>",
+                                   "<b>Pod:</b>", pods_or_ecotype, 
+                                   "<br>",
+                                   "<b>Encounter Summary:</b>", encounter_summary), 
              popupOptions = popupOptions(
                maxWidth = 350,
                maxHeight = 300,
@@ -226,11 +226,11 @@ leaflet(data = orca_sightings) |>
              group = "2020") |>
   addMarkers(data = orca_2021,
              ~ begin_longitude, ~ begin_latitude,
-             popup = ~ paste("Date:", date, 
-                             "<br>",
-                             "Pod:", pods_or_ecotype, 
-                             "<br>",
-                             "Encounter Summary:", encounter_summary), 
+             popup = ~ paste("<b>Date:</b>", date, 
+                                   "<br>",
+                                   "<b>Pod:</b>", pods_or_ecotype, 
+                                   "<br>",
+                                   "<b>Encounter Summary:</b>", encounter_summary), 
              popupOptions = popupOptions(
                maxWidth = 350,
                maxHeight = 300,
@@ -241,11 +241,11 @@ leaflet(data = orca_sightings) |>
              group = "2021") |>
   addMarkers(data = orca_2022,
              ~ begin_longitude, ~ begin_latitude,
-             popup = ~ paste("Date:", date, 
-                             "<br>",
-                             "Pod:", pods_or_ecotype, 
-                             "<br>",
-                             "Encounter Summary:", encounter_summary), 
+             popup = ~ paste("<b>Date:</b>", date, 
+                                   "<br>",
+                                   "<b>Pod:</b>", pods_or_ecotype, 
+                                   "<br>",
+                                   "<b>Encounter Summary:</b>", encounter_summary), 
              popupOptions = popupOptions(
                maxWidth = 350,
                maxHeight = 300,
@@ -256,11 +256,11 @@ leaflet(data = orca_sightings) |>
              group = "2022") |>
   addMarkers(data = orca_2023,
              ~ begin_longitude, ~ begin_latitude,
-             popup = ~ paste("Date:", date, 
-                             "<br>",
-                             "Pod:", pods_or_ecotype, 
-                             "<br>",
-                             "Encounter Summary:", encounter_summary), 
+             popup = ~ paste("<b>Date:</b>", date, 
+                                   "<br>",
+                                   "<b>Pod:</b>", pods_or_ecotype, 
+                                   "<br>",
+                                   "<b>Encounter Summary:</b>", encounter_summary), 
              popupOptions = popupOptions(
                maxWidth = 350,
                maxHeight = 300,
@@ -271,11 +271,11 @@ leaflet(data = orca_sightings) |>
              group = "2023") |>
   addMarkers(data = orca_2024,
              ~ begin_longitude, ~ begin_latitude,
-             popup = ~ paste("Date:", date, 
-                             "<br>",
-                             "Pod:", pods_or_ecotype, 
-                             "<br>",
-                             "Encounter Summary:", encounter_summary), 
+             popup = ~ paste("<b>Date:</b>", date, 
+                                   "<br>",
+                                   "<b>Pod:</b>", pods_or_ecotype, 
+                                   "<br>",
+                                   "<b>Encounter Summary:</b>", encounter_summary), 
              popupOptions = popupOptions(
                maxWidth = 350,
                maxHeight = 300,
