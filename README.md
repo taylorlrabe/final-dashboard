@@ -16,6 +16,7 @@ were performed using R and RStudio.
 - ggplot2: Creating data visualizations
 - leaflet: Used for creating the interactive map
 - leaflet.extras: Has additional features for generating the map
+- flexdashboard: creating the flexdashboard
 
 ### Data Cleaning and Analysis
 
