@@ -293,12 +293,13 @@ leaflet(data = orca_sightings) |>
     overlayGroups = c("2017", "2018", "2019", "2020", "2021", "2022", "2023",
                       "2024"),
     options = layersControlOptions(collapsed = FALSE)) |> 
-  setMaxBounds(lng1 = -128, lng2 = -120, lat1 = 55, lat2 = 47) |> 
-  fitBounds(lng1 = -128, lng2 = -120, lat1 = 50, lat2 = 47)
+  setMaxBounds(lng1 = -128, lng2 = -121, lat1 = 55, lat2 = 47) |> 
+  fitBounds(lng1 = -128, lng2 = -121, lat1 = 50, lat2 = 47)
 
 ```
 ------------
 ###
+
 ```{r patrick_code, include=FALSE}
 
 orcas_clean2 <- orcas %>%
