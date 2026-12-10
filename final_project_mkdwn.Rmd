@@ -249,7 +249,7 @@ Column {.tabset}
 ### Description
 This data comes from the Center for Whale Research and was downloaded from the 
 tidytuesday archive. It covers the years 2017 to 2024 and is a record of orca 
-encounters. The data included the beginning and ending latitudes/longtidudes,
+encounters. The data included the beginning and ending latitudes/longitudes,
 the name of the vessel that encountered the orcas, the beginning and ending times,
 the pod the orcas were from, the date, and extra notes/observations from the crew,
 to name but a few. There were some typos that we had to deal with, which created 
