@@ -247,6 +247,27 @@ leaflet(data = orca_sightings) |>
 Column {.tabset}
 --------------
 ### Description
+This data comes from the Center for Whale Research and was downloaded from the 
+tidytuesday archive. It covers the years 2017 to 2024 and is a record of orca 
+encounters. The data included the beginning and ending latitudes/longtidudes,
+the name of the vessel that encountered the orcas, the beginning and ending times,
+the pod the orcas were from, the date, and extra notes/observations from the crew,
+to name but a few. There were some typos that we had to deal with, which created 
+some minor limitations, but things worked out well. The panel to the left is an 
+interactive map that plots sightings and if you click on the orca icon it will give you 
+the encounter summary for those coordinates. The other panel has this text box
+and three other figures that you can move between by clicking on the tabs with 
+their names.  
+
+Figure 1 - This graph is showing a breakdown of encounters by pod per year. It 
+provides insight into which pods are the most likely to be encountered during the
+year.  
+
+Figure 2 - This figure is a heat map outlining the number of encounters per month
+each year of data we have. Using it gives the user an idea of which months they'd 
+be most likely to see an orca. There is some bias since boating in the winter is 
+not advised.
+
 Figure 3 - This dataset contains orca observations collected by various research vessels, including observation locations, dates, vessel names, and observation durations. Our analysis explores spatial and temporal trends in orca observations, research vessel activity, and differences in observation rates among vessels. These findings provide insight into patterns of orca monitoring and research effort over time.
     To note: Observations under 5 were excluded. One important limitation was the time each vessel spent searching for orcas.
 
