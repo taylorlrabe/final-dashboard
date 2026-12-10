@@ -1,7 +1,7 @@
 ---
 title: "Final Project"
 author: "Taylor Rabe, Madeline Yunker, Patrick Graham, Evan Kaiser"
-date: "2026-11-16"
+date: "2026-12-11"
 output:
   flexdashboard::flex_dashboard:
   orientation: columns
@@ -265,8 +265,7 @@ year.
 
 Figure 2 - This figure is a heat map outlining the number of encounters per month
 each year of data we have. Using it gives the user an idea of which months they'd 
-be most likely to see an orca. There is some bias since boating in the winter is 
-not advised.
+be most likely to see an orca.
 
 Figure 3 - This dataset contains orca observations collected by various research vessels, including observation locations, dates, vessel names, and observation durations. Our analysis explores spatial and temporal trends in orca observations, research vessel activity, and differences in observation rates among vessels. These findings provide insight into patterns of orca monitoring and research effort over time.  
 
@@ -316,7 +315,7 @@ orca_counts <- orcas_dates %>%
 ggplot(orca_counts, aes(x = month, y = factor(year), fill = n)) +
   geom_tile(color = "white") +
   geom_text(aes(label = n), size = 3) +
-  scale_fill_gradient(low = "purple", high = "orange", name = "Encounters") +
+  scale_fill_gradient(low = "white", high = "steelblue", name = "Encounters") +
   labs(
     title = "All Orca Encounters by Month",
     subtitle = "Center for Whale Research, 2017–2024",
