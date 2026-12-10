@@ -268,10 +268,11 @@ each year of data we have. Using it gives the user an idea of which months they'
 be most likely to see an orca. There is some bias since boating in the winter is 
 not advised.
 
-Figure 3 - This dataset contains orca observations collected by various research vessels, including observation locations, dates, vessel names, and observation durations. Our analysis explores spatial and temporal trends in orca observations, research vessel activity, and differences in observation rates among vessels. These findings provide insight into patterns of orca monitoring and research effort over time.
-    To note: Observations under 5 were excluded. One important limitation was the time each vessel spent searching for orcas.
+Figure 3 - This dataset contains orca observations collected by various research vessels, including observation locations, dates, vessel names, and observation durations. Our analysis explores spatial and temporal trends in orca observations, research vessel activity, and differences in observation rates among vessels. These findings provide insight into patterns of orca monitoring and research effort over time.  
 
-    Limitations: Higher encounter rate does not necessarily indicate that a vessel was more successful at locating orcas. Instead, it indicates that the vessel had shorter average recorded encounters. Differences could be influenced by research objectives, vessel operations, or encounter recording practices.
+To note: Observations under 5 were excluded. One important limitation was the time each vessel spent searching for orcas.
+
+Limitations: Higher encounter rate does not necessarily indicate that a vessel was more successful at locating orcas. Instead, it indicates that the vessel had shorter average recorded encounters. Differences could be influenced by research objectives, vessel operations, or encounter recording practices.
 
 ### Encounters Per Year Per Pod
 
