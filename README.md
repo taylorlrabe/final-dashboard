@@ -14,6 +14,8 @@ were performed using R and RStudio.
 - stringr: Identifying and standardizing vessel names
 - readr: Parsing observation durations
 - ggplot2: Creating data visualizations
+- leaflet: Used for creating the interactive map
+- leaflet.extras: Has additional features for generating the map
 - flexdashboard: creating the flexdashboard
 
 ### Data Cleaning and Analysis
