@@ -251,7 +251,7 @@ This data comes from the Center for Whale Research and was downloaded from the
 tidytuesday archive. It covers the years 2017 to 2024 and is a record of orca 
 encounters. The data included the beginning and ending latitudes/longitudes,
 the name of the vessel that encountered the orcas, the beginning and ending times,
-the pod the orcas were from, the date, and extra notes/observations from the crew,
+the pod the orcas were from, the date, and an account of the encounter from the crew,
 to name but a few. There were some typos that we had to deal with, which created 
 some minor limitations, but things worked out well. The panel to the left is an 
 interactive map that plots sightings and if you click on the orca icon it will give you 
